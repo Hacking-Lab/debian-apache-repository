@@ -11,6 +11,5 @@ version=$1
 image=hackinglab/debian-apache-repository
 platforms=linux/arm64,linux/amd64
 
-docker buildx build --platform "$platforms" -t "$image:latest" . --push
-docker buildx build --platform "$platforms" -t "$image:$version" . --push
-docker buildx build --platform "$platforms" -t "$image:$version.0" . --push
+docker buildx build --pull --no-cache --platform "$platforms" \
+    -t "$image:latest" -t "$image:$version" -t "$image:$version.0" --push .

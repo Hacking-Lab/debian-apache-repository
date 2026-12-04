@@ -1,7 +1,5 @@
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 LABEL maintainer="Ivan Buetler <ivan.buetler@hacking-lab.com>"
-
-RUN apt-get update -y --fix-missing && apt-get upgrade -y
 
 # Adding s6-overlay
 ENV S6_OVERLAY_VERSION=3.2.3.2
@@ -11,7 +9,9 @@ ENV S6_OVERLAY_AARCH64_SHA256=b17f17a82e7a515c682a91edaf2ffdabb73f891981b6c1fd71
 
 
 # BASE DEBIAN
-RUN apt-get install -y --no-install-recommends \
+RUN apt-get update \
+    && apt-get upgrade -y --with-new-pkgs \
+    && apt-get install -y --no-install-recommends \
                 apt-utils \
                 net-tools \
                 lsof \
